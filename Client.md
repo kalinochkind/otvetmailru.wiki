@@ -36,6 +36,8 @@ mail.ru authentication. `login` is a mail.ru email. Raises `OtvetAuthError` on a
 
 `auth_info`: current authentication info of the client. Can be saved and passed to `__init__` later to reuse the authentication.
 
+## About method arguments
+
 ## Low-level paging methods
 
 Methods in this section fetch one page of different paginated lists. They are used by iteration methods described later. You can also call them by yourself if you want.
@@ -43,9 +45,24 @@ Methods in this section fetch one page of different paginated lists. They are us
 ```python
 get_questions_page([state='A', category, step=20, offset, lastid, category_exclude, only_leaders=False])
 ```
-Questions from the main page or a category page. Returns a list of `otvetmailru.models.QuestionPreview`.
+Questions from the main page or a category page. Returns a list of `QuestionPreview`.
 
 ```python
 get_best_questions_page([category, step=20, offset, lastid])
 ```
-Best questions from the main page or a category page. Returns a list of `otvetmailru.models.BestQuestionPreview`.
+Best questions from the main page or a category page. Returns a list of `BestQuestionPreview`.
+
+```python
+get_user_questions_page([user, state, only_hidden=False, step=20, offset=0])
+```
+Questions of a user. Returns a list of `otvetmailru.models.UserQuestionPreview`
+
+```python
+get_votes_page(option[, step=20, offset])
+```
+Votes for an option in a poll. Returns a list of `PollUserPreview`.
+
+```python
+get_more_answers_page(question[, step=20, offset, sort=1])
+```
+Question answers. Returns a list of `Answer`.
