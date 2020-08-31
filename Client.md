@@ -63,12 +63,12 @@ Iterations methods accept the `step` argument. They all yield lists of things, a
 
 ## Read-only methods
 
-### Questions and polls
+### Questions
 
 ```python
 iterate_questions([state=QuestionState.open, category, *, category_exclude, step=20, only_leaders=False])
 ```
-Lists of questions, from new to old. Equivalent to scrolling down the main page or a category page.
+Lists of questions, from new to old. Equivalent to scrolling down the main page or a category page. Yields lists of `QuestionPreview`.
 
 `state`: state of the questions to fetch. 
 
@@ -78,15 +78,47 @@ Lists of questions, from new to old. Equivalent to scrolling down the main page 
 
 `only leaders`: whether to return only leader questions. 
 
+```python
+iterate_best_questions([category, *, step=20])
+```
+Lists of best questions, from new to old. Yields lists of `BestQuestionPreview`.
+
+`category`: category of the questions, all categories by default.
+
+```python
+iterate_new_questions([state=QuestionState.open, category, *, category_exclude, step=20, delay=10, include_first_batch=True])
+```
+Yields lists of new questions (`QuestionPreview`) as they appear, works by polling the most recent questions every few seconds. Can skip some questions if they appear too fast.
+
+`state`: state of the questions to fetch. 
+
+`category`: category of the questions, all categories by default.
+
+`category_exclude`: a string with comma-separated category ids that should be excluded, empty by default. This is passed directly to the API.
+
+`delay`: number of seconds between API calls.
+
+`include_first_batch`: if true, yields the first batch of questions that was fetched. If false, yields only questions that appear after the call.
+
+```python
+get_question(question[, answer_count=20])
+```
+Fetch a question. Equivalent to opening the question page. Returns `Question`.
+
+`question`: question to fetch.
+
+`answer_count`: number of answers to prefetch. Other answers can be iterated using the `iterate_answers` method.
 
 
-### Answers and comments
+### Answers, votes, comments, likes
 
 ### Search
 
 ### User rating
 
 ### User profile
+
+### Other
 
 ## Write methods
 
