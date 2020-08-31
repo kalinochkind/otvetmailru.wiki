@@ -35,3 +35,17 @@ mail.ru authentication. `login` is a mail.ru email. Raises `OtvetAuthError` on a
 `categories`: the `otvetmailru.categories.Categories` object providing an interface to browse categories. Initialized lazily on first access.
 
 `auth_info`: current authentication info of the client. Can be saved and passed to `__init__` later to reuse the authentication.
+
+## Low-level paging methods
+
+Methods in this section fetch one page of different paginated lists. They are used by iteration methods described later. You can also call them by yourself if you want.
+
+```python
+get_questions_page([state='A', category, step=20, offset, lastid, category_exclude, only_leaders=False])
+```
+Questions from the main page or a category page. Returns a list of `otvetmailru.models.QuestionPreview`.
+
+```python
+get_best_questions_page([category, step=20, offset, lastid])
+```
+Best questions from the main page or a category page. Returns a list of `otvetmailru.models.BestQuestionPreview`.
