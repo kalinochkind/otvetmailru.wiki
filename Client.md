@@ -25,3 +25,13 @@ authenticate(login, password)
 ```
 
 mail.ru authentication. `login` is a mail.ru email. Raises `OtvetAuthError` on authentication failure.
+
+## Fields and properties
+
+`user_id`: authenticated user id, or None if the client is not authenticated.
+
+`is_adult`: is the `is_adult` flag set (None if not authenticated). Setting this flag with `set_is_adult_flag` method gives access to questions in the adult categories.
+
+`categories`: the `otvetmailru.categories.Categories` object providing an interface to browse categories. Initialized lazily on first access.
+
+`auth_info`: current authentication info of the client. Can be saved and passed to `__init__` later to reuse the authentication.
