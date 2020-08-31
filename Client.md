@@ -38,6 +38,18 @@ mail.ru authentication. `login` is a mail.ru email. Raises `OtvetAuthError` on a
 
 ## About method arguments
 
+### Enums
+Several methods accept enums (`QuestionState`, `CommentType`, `RatingType` from `otvetmailru.models`) as argument. 
+You can pass either a enum object or a string equal to its value there. For example, `client.iterate_questions(models.QuestionState.open)` is equivalent to `client.iterate_questions('A')`.
+
+### Categories
+If a method accepts categories, then you can pass a category object, its urlname, or its human-readable name. The following calls are equivalent:
+* `client.iterate_questions(category=client.categories.by_id(1328))`
+* `client.iterate_questions(category='internet')`
+* `client.iterate_questions(category='Интернет')`
+
+### API objects
+
 ## Low-level paging methods
 
 Methods in this section fetch one page of different paginated lists. They are used by iteration methods described later. You can also call them by yourself if you want.
