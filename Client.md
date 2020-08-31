@@ -57,6 +57,21 @@ A user can be passed to a method as a user object itself (anything that inherits
 * Answer can be passed as a `BaseAnswer` object or anything that inherits from it or its id.
 * Comment can be passed as a `Comment` object or its id.
 
+## Read-only methods
+
+### Questions and polls
+
+### Answers and comments
+
+### Search
+
+### User rating
+
+### User profile
+
+## Write methods
+
+
 ## Low-level paging methods
 
 Methods in this section fetch one page of different paginated lists. They are used by iteration methods described later. You can also call them by yourself if you want.
@@ -74,7 +89,7 @@ Best questions from the main page or a category page. Returns a list of `BestQue
 ```python
 get_user_questions_page([user, state, only_hidden=False, step=20, offset=0])
 ```
-Questions of a user. Returns a list of `otvetmailru.models.UserQuestionPreview`
+Questions of a user. Returns a list of `UserQuestionPreview`
 
 ```python
 get_votes_page(option[, step=20, offset])
