@@ -66,3 +66,24 @@ Votes for an option in a poll. Returns a list of `PollUserPreview`.
 get_more_answers_page(question[, step=20, offset, sort=1])
 ```
 Question answers. Returns a list of `Answer`.
+
+```python
+get_user_answers_page([user, only_best=False, step=20, offset])
+```
+Answers of a user. Returns a list of `AnswerPreview`.
+
+```python
+get_watching_questions_page([user, step=20, offset])
+```
+Questions watched by a user. Returns a list of `MinimalQuestionPreview`.
+
+```python
+get_likes_page(id, is_answer[, step, offset])
+```
+Users who liked a question or an answer. Returns a list of `SmallUserPreview`.
+
+```python
+get_user_rating_page([rating_type='points', category, all_time=False, step=20, offset])
+```
+User rating. Returns a list of `User`.
+
