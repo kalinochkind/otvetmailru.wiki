@@ -57,9 +57,28 @@ A user can be passed to a method as a user object itself (anything that inherits
 * Answer can be passed as a `BaseAnswer` object or anything that inherits from it or its id.
 * Comment can be passed as a `Comment` object or its id.
 
+### `step`
+
+Iterations methods accept the `step` argument. They all yield lists of things, and `step` is a size of one list. The default value for it is a number used on the website itself.
+
 ## Read-only methods
 
 ### Questions and polls
+
+```python
+iterate_questions([state=QuestionState.open, category, *, category_exclude, step=20, only_leaders=False])
+```
+Lists of questions, from new to old. Equivalent to scrolling down the main page or a category page.
+
+`state`: state of the questions to fetch. 
+
+`category`: category of the questions, all categories by default.
+
+`category_exclude`: a string with comma-separated category ids that should be excluded, empty by default. This is passed directly to the API.
+
+`only leaders`: whether to return only leader questions. 
+
+
 
 ### Answers and comments
 
@@ -77,7 +96,7 @@ A user can be passed to a method as a user object itself (anything that inherits
 Methods in this section fetch one page of different paginated lists. They are used by iteration methods described later. You can also call them by yourself if you want.
 
 ```python
-get_questions_page([state='A', category, step=20, offset, lastid, category_exclude, only_leaders=False])
+get_questions_page([state=QuestionState.open, category, step=20, offset, lastid, category_exclude, only_leaders=False])
 ```
 Questions from the main page or a category page. Returns a list of `QuestionPreview`.
 
