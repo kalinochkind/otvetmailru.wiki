@@ -87,3 +87,17 @@ get_user_rating_page([rating_type='points', category, all_time=False, step=20, o
 ```
 User rating. Returns a list of `User`.
 
+```python
+get_search_page(query[, sort_by_date=False, step=20, offset])
+```
+Question search. Returns a list of `QuestionSearchResult`.
+
+```python
+get_followers_page([user, reverse=False, step=20, offset])
+```
+Followers of a user or those whom a user follows. Returns a list of `SmallUserPreview` if `reverse` is true, a list of `FollowerPreview` otherwise.
+
+```python
+get_blacklist_page([step=20, offset])
+```
+Blacklisted users. Authentication is required to call this method. Returns a list of `SmallUserPreview`.
