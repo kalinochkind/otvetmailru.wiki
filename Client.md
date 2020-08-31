@@ -48,7 +48,14 @@ If a method accepts categories, then you can pass a category object, its urlname
 * `client.iterate_questions(category='internet')`
 * `client.iterate_questions(category='Интернет')`
 
-### API objects
+### Users
+A user can be passed to a method as a user object itself (anything that inherits from `BaseUser`), as its id (int), or as None (then the authenticated user will be used, or an `OtvetArgumentError` will be raised if the client is not authenticated).## 
+
+### Other API objects
+* Poll option can be passed as a `PollOption` object or its id.
+* Question can be passed as a `BaseQuestion` object or anything that inherits from it or its id.
+* Answer can be passed as a `BaseAnswer` object or anything that inherits from it or its id.
+* Comment can be passed as a `Comment` object or its id.
 
 ## Low-level paging methods
 
