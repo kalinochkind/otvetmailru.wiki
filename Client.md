@@ -109,8 +109,39 @@ Fetch a question. Equivalent to opening the question page. Returns `Question`.
 
 `answer_count`: number of answers to prefetch. Other answers can be iterated using the `iterate_answers` method.
 
+```python
+get_promoted_leader_questions([category])
+```
+Fetch the most recent promoted questions of the whole site or of a category. Returns a list of `QuestionPreview`.
 
-### Answers, votes, comments, likes
+`category`: category of the questions, all categories by default.
+
+### Answers, votes, comments
+
+```python
+iterate_answers(question[, *, step=20])
+```
+Yield lists of answers to a question (`Answer`). If a `Question` object containing some prefetched answers is given, then these answers are yielded as the first batch. 
+
+`question`: the question.
+
+```python
+iterate_votes(option[, *, step=20)
+```
+Yields lists of users (`PollUserPreview`) who voted for the  given poll option. 
+
+`option`: the option.
+
+```python
+get_comments(reference[, reference_type])
+```
+Returns a list of all comments (`Comment`) to an answer or a poll.
+
+`reference`: question or answer object or its id.
+
+`reference_type`: type of the object, 'Q' or 'A', if an integer id is given.
+
+### Comments, likes
 
 ### Search
 
