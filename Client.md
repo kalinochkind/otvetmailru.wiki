@@ -209,6 +209,13 @@ Yields lists of users in the weekly user rating by points, from top to bottom.
 ### User profile
 
 ```python
+get_user([user])
+```
+Returns a `UserProfile` object for the user. Equivalent to opening the user's profile.
+
+`user`: user to fetch, the authenticated user by default.
+
+```python
 iterate_user_questions([user, state, *, only_hidden=False, step=20])
 ```
 Yields lists of questions (`UserQuestionPreview`) asked by the user, from new to old.
@@ -233,7 +240,26 @@ iterate_watching_questions([user, *, step])
 ```
 Yields lists of questions (`MinimalQuestionPreview`) that the user has subscribed to.
 
-`user`: user.
+`user`: user, the authenticated user by default.
+
+```python
+iterate_following([user, *, step])
+```
+Yields lists of users (`SmallUserPreview`) whom the given user follows.
+
+`user`: user, the authenticated user by default.
+
+```python
+iterate_followers([user, *, step])
+```
+Yields lists of users (`FollowerPreview`) following the given user.
+
+`user`: user, the authenticated user by default.
+
+```python
+iterate_blacklist([*, step])
+```
+Yields lists of blacklisted users. This method requires authentication.
 
 ### Other
 
