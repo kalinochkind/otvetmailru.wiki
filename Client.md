@@ -275,6 +275,54 @@ Returns current user settings as a `Settings` object. This method requires authe
 
 ## Write methods
 
+All methods in this section require authentication.
+
+### Questions
+
+```python
+add_question(category, title[, text, *, allow_comments=True, watch=True])
+```
+Ask a question. Returns an id of the newly asked question.
+
+`category`: a category where the question will be placed. Cannot be a read-only category or a category with subcategories.
+
+`title`: question title.
+
+`text`: question text, empty by default.
+
+`allow_comments`: allow comments to answers.
+
+`watch`: receive notifications about new answers.
+
+```python
+add_poll(category, title, poll_options[, text, allow_multiple=False, *, allow_comments=True, watch=True])
+```
+Create a poll. Returns an id of the newly asked question.
+
+`category`: a category where the question will be placed. Cannot be a read-only category or a category with subcategories.
+
+`title`: poll title.
+
+`poll_options`: list of poll options (strings).
+
+`text`: poll text, empty by default.
+
+`allow_multiple`: allow multiple choice.
+
+`allow_comments`: allow comments to answers.
+
+`watch`: receive notifications about new answers.
+
+
+### Answers
+
+### Votes, comments
+
+### Likes
+
+### Users
+
+### Other
 
 
 ## Low-level paging methods
