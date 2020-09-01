@@ -208,6 +208,33 @@ Yields lists of users in the weekly user rating by points, from top to bottom.
 
 ### User profile
 
+```python
+iterate_user_questions([user, state, *, only_hidden=False, step=20])
+```
+Yields lists of questions (`UserQuestionPreview`) asked by the user, from new to old.
+
+`user`: author of the questions, the authenticated user by default.
+
+`state`: state of the questions, all by default.
+
+`only_hidden`: show only hidden questions. Works only for getting your own questions.
+
+```python
+iterate_user_answers([user, only_best=False, *, step=20])
+```
+Yields lists of answers (`AnswerPreview`) given by the user, from new to old.
+
+`user`: author of the answers, the authenticated user by default.
+
+`only_best`: show only the answers marked as best.
+
+```python
+iterate_watching_questions([user, *, step])
+```
+Yields lists of questions (`MinimalQuestionPreview`) that the user has subscribed to.
+
+`user`: user.
+
 ### Other
 
 ## Write methods
