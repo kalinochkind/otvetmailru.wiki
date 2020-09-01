@@ -141,7 +141,21 @@ Returns a list of all comments (`Comment`) to an answer or a poll.
 
 `reference_type`: type of the object, 'Q' or 'A', if an integer id is given.
 
-### Comments, likes
+### Likes
+
+```python
+iterate_question_likes(question[, *, step=20])
+```
+Yields lists of users (`SmallUserPreview`) who liked the question. 
+
+`question`: question. 
+
+```python
+iterate_answer_likes(answer[, *, step=20])
+```
+Yields lists of users (`SmallUserPreview`) who liked the answer.
+
+`answer`: answer.
 
 ### Search
 
