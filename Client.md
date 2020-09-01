@@ -157,7 +157,30 @@ Yields lists of users (`SmallUserPreview`) who liked the answer.
 
 `answer`: answer.
 
-### Search
+### Search and similar questions
+
+```python
+get_similar_questions(query)
+```
+Returns a list of questions (`SimilarQuestionSearchResult`) similar to the query given. These questions are displayed on the question page on the website.
+
+`query`: question text.
+
+```python
+get_search_suggestions(query)
+```
+Returns a list of search autocomplete suggestions for the given prefix as strings.
+
+`query`: suggestion prefix.
+
+```python
+iterate_search(query[, sort_by_date=False, *, step=20)
+```
+Yields lists of question search results (`QuestionSearchResult`).
+
+`query`: search query.
+
+`sort_by_date`: sort by date instead of relevance.
 
 ### User rating
 
