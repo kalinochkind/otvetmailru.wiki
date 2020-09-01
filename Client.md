@@ -263,7 +263,18 @@ Yields lists of blacklisted users. This method requires authentication.
 
 ### Other
 
+```python
+get_limits()
+```
+Returns daily limits as a `Limits` object. This method requires authentication.
+
+```python
+get_settings()
+```
+Returns current user settings as a `Settings` object. This method requires authentication.
+
 ## Write methods
+
 
 
 ## Low-level paging methods
