@@ -174,7 +174,7 @@ Returns a list of search autocomplete suggestions for the given prefix as string
 `query`: suggestion prefix.
 
 ```python
-iterate_search(query[, sort_by_date=False, *, step=20)
+iterate_search(query[, sort_by_date=False, *, step=20])
 ```
 Yields lists of question search results (`QuestionSearchResult`).
 
@@ -183,6 +183,28 @@ Yields lists of question search results (`QuestionSearchResult`).
 `sort_by_date`: sort by date instead of relevance.
 
 ### User rating
+
+```python
+iterate_all_time_user_rating([*, step=20])
+```
+Yields lists of users in the all-time user rating by points, from top to bottom.
+
+```python
+iterate_user_rating_by_answers([*, step=20])
+```
+Yields lists of users in the weekly user rating by the number of answers, from top to bottom.
+
+```python
+iterate_user_rating_by_best_answers([*, step=20])
+```
+Yields lists of users in the weekly user rating by the number of best answers, from top to bottom.
+
+```python
+iterate_user_rating_by_points(category[, *, step=20])
+```
+Yields lists of users in the weekly user rating by points, from top to bottom.
+
+`category`: show the rating of the category instead of the global one, if given.
 
 ### User profile
 
