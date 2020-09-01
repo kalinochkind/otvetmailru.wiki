@@ -313,6 +313,30 @@ Create a poll. Returns an id of the newly asked question.
 
 `watch`: receive notifications about new answers.
 
+```python
+add_question_addition(question, text)
+```
+Make an addition to a question. Returns an id of the created addition.
+
+`question`: your question.
+
+`text`: addition text.
+
+```python
+watch_question(question[, drop=False])
+```
+Receive notifications when new answers to a question are given.
+
+`question`: question.
+
+`drop`: remove the question from the watchlist instead of adding to it.
+
+```python
+recommend_to_golden(question)
+```
+Recommend a question to the golden questions category.
+
+`question`: question.
 
 ### Answers
 
