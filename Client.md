@@ -340,6 +340,58 @@ Recommend a question to the golden questions category.
 
 ### Answers
 
+```python
+add_answer(question, text)
+```
+Answer a question. Returns newly created answer id.
+
+`question`: question to answer.
+
+`text`: answer text.
+
+```python
+edit_answer(question, answer, text)
+```
+Edit an answer. 
+
+`question`: question where the answer belongs.
+
+`answer`: answer to edit.
+
+`text`: new answer text.
+
+```python
+vote_for_best_answer(question, answer)
+```
+Vote for the best answer in a question in 'voting' state.
+
+`question`: question.
+
+`answer`: answer to vote for.
+
+```python
+choose_best_answer(answer)
+```
+Choose the best answer in your question.
+
+`answer`: answer to mark as best.
+
+```python
+thank_answer(answer)
+```
+Like an answer to your question to give its author some points. This action cannot be undone.
+
+`answer`: answer to like.
+
+```python
+hide_answer(answer[, revert=False])
+```
+Mark an answer to your question as useless.
+
+`answer`: answer to hide.
+
+`revert`: unhide a previously hidden answer.
+
 ### Votes, comments
 
 ### Likes
