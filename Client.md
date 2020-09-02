@@ -439,7 +439,7 @@ Like a question.
 ```python
 like_answer(answer[, remove=False])
 ```
-Like an answer.
+Like an answer. Doesn't work well with answers to your questions, use `thank_answer` for them instead.
 
 `answer`: answer to like.
 
@@ -447,10 +447,37 @@ Like an answer.
 
 ### Users
 
+```python
+follow_user(user[, unfollow=False])
+```
+Follow a user to receive notifications about their actions.
 
+`user`: user to follow.
+
+`unfollow`: unfollow the user instead of following.
+
+```python
+remove_follower(user)
+```
+Remove a user from your followers.
+
+`user`: follower to remove.
+
+```python
+blacklist_user(user[, remove=False])
+```
+Add a follower to blacklist.
+
+`user`: follower to blacklist.
+
+`remove`: remove the user from blacklist instead.
 
 ### Other
 
+```python
+set_is_adult_flag()
+```
+Set is_adult profile flag to access adult categories.
 
 ## Low-level paging methods
 
