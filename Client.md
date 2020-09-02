@@ -427,7 +427,27 @@ Vote in a poll.
 
 ### Likes
 
+```python
+like_question(question[, remove=False])
+```
+Like a question.
+
+`question`: question to like.
+
+`remove`: remove an old like.
+
+```python
+like_answer(answer[, remove=False])
+```
+Like an answer.
+
+`answer`: answer to like.
+
+`remove`: remove an old like.
+
 ### Users
+
+
 
 ### Other
 
