@@ -394,6 +394,37 @@ Mark an answer to your question as useless.
 
 ### Votes, comments
 
+```python
+add_answer_comment(answer, text[, reply_comment])
+```
+Comment an answer. Returns newly added comment id.
+
+`answer`: answer to comment.
+
+`text`: comment text.
+
+`reply_comment`: comment to reply to, if given.
+
+```python
+add_poll_comment(question, text[, reply_comment])
+```
+Comment a poll. Returns newly added comment id.
+
+`question`: question with a poll to comment.
+
+`text`: comment text.
+
+`reply_comment`: comment to reply to, if given.
+
+```python
+vote_in_poll(question, options)
+```
+Vote in a poll.
+
+`question`: question with a poll.
+
+`options`: list of selected options. Must have length 1 if the poll doesn't allow multiple choice.
+
 ### Likes
 
 ### Users
