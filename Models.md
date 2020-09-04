@@ -62,3 +62,57 @@ Type of user rating.
 `best_answer_count = 'bestanscnt'`: rating by best answer count.
 
 ## Dataclasses
+
+### Questions
+
+```python
+class BaseQuestion
+```
+Base class for all question representations. Compares with other questions (`==` and `!=`) by question id.
+
+`id: int`: question id.
+
+`title: str`: question title.
+
+`category: Category`: question category.
+
+`url: str`: question url on the website.
+
+```python
+class SimpleQuestion(BaseQuestion)
+```
+Used only as base class.
+
+`state: QuestionState`: state of the question.
+
+`age_seconds: int`: how many seconds ago the question was asked.
+
+`is_leader: bool`: whether this is a leader question.
+
+`poll_type: PollType`: type of a poll in the question.
+
+`answer_count: int`: number of answers.
+
+```python
+class QuestionPreview(SimpleQuestion)
+```
+Question card on the main page or a category page.
+
+`author: UserPreview`: question author.
+
+```python
+class BestQuestionPreview(QuestionPreview)
+```
+Question card on the best question list.
+
+`can_like: bool`: if the question can be liked by the authenticated user.
+
+`like_count: int`: current number of likes.
+
+```python
+class UserQuestionPreview(SimpleQuestion)
+```
+Question card on a user page.
+
+`is_hidden: bool`: whether the question was hidden. A user can see only their own hidden questions.
+
