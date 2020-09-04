@@ -116,3 +116,53 @@ Question card on a user page.
 
 `is_hidden: bool`: whether the question was hidden. A user can see only their own hidden questions.
 
+```python
+class Question(SimpleQuestion)
+```
+Question page.
+
+`author: User`: question author.
+
+`best_answer: Optional[Answer]`: best answer, if selected.
+
+`best_answer_vote_count: int`: total number of votes for a best answer (when the question is in voting state).
+
+`can_choose_best_answer: bool`: whether the authenticated user can choose the best answer in the question.
+
+`liked_by: List[SmallUserPreview]`: users who liked the question (maybe not all of them, use `iterate_question_likes` to get all).
+
+`like_count: int`: total like count.
+
+`additions: List[QuestionAddition]`: additions to the question.
+
+`comments: Optional[List[Comment]]`: poll comments, if the question is a poll.
+
+`comment_count: int`: number of comments.
+
+`answers: List[Answer]`: answers to the question (maybe not all of them, user `iterate_answers` to get all).
+
+`can_edit: bool`: whether the authenticated user can edit the question (editing is not supported at the moment).
+
+`can_comment: bool`: whether the authenticated user can comment the question or answers to it.
+
+`can_like: bool`: whether the authenticated user can like the question.
+
+`can_answer: bool`: whether the authenticated user can answer the question, vote in the poll or vote for a best answer.
+
+`can_add: bool`: whether the authenticated user can make an addition to the question.
+
+`cannot_answer_reason: Optional[str]`: the reason why `can_answer` is false, as returned by the API.
+
+`created_at: datetime.datetime`: when the question was created.
+
+`text: str`: question text.
+
+`is_hidden: bool`: whether the question was hidden.
+
+`is_watching: bool`: whether the authenticated user is receiving notifications about new answers to the question.
+
+`poll: Optional[Poll]`: poll object.
+
+`deleted_by_id: Optional[int]`: an id of the user who deleted the question, as returned by the API.
+
+`can_recommend_to_golden: bool`: whether the authenticated user can recommend this question to the golden category.
