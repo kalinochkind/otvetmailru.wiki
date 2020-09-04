@@ -166,3 +166,51 @@ Question page.
 `deleted_by_id: Optional[int]`: an id of the user who deleted the question, as returned by the API.
 
 `can_recommend_to_golden: bool`: whether the authenticated user can recommend this question to the golden category.
+
+```python
+class MinimalQuestionPreview(SimpleQuestion)
+```
+Small question card, used for a list of questions watched by a user.
+
+`author: MinimalUserPreview`: question author.
+
+```python
+class QuestionSearchResult(BaseQuestion)
+```
+Question card in search.
+
+`text: str`: question text.
+
+`answer_count: int`: number of answers.
+
+`state: QuestionState`: state of the question.
+
+`is_poll: bool`: whether the question is a poll.
+
+`created_at: datetime.datetime`: when the question was created.
+
+`age_seconds: int`: how many seconds ago the question was asked.
+
+`author: MinimalUserPreview`: question author.
+
+```python
+class SimilarQuestionSearchResult(BaseQuestion)
+```
+An item in similar questions list.
+
+### Users
+
+```python
+class BaseUser
+```
+Base class for all user representations. Compares with other users (`==` and `!=`) by user id.
+
+`id: int`: user id.
+
+`name: str`: name of the user.
+
+`avatar: Avatar`: avatar of the user.
+
+`url: str`: user profile url on the website.
+
+### Answers
