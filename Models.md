@@ -265,4 +265,64 @@ User in user rating.
 
 `rating_points: int`: score (points, answers or best answers) in the corresponding rating.
 
+```python
+class UserProfile(User)
+```
+User profile.
+
+`is_banned: bool`: is the user banned.
+
+`is_followed_by_me: bool`: is the authenticated user following this one.
+
+`is_hidden: bool`: is this profile hidden by the owner.
+
+`place: int`: place in rating by points.
+
+`answer_count: int`: number of answers given by the user.
+
+`best_answer_count: int`: number of best answers given by the user.
+
+`deleted_answer_count: int`: number of deleted answers.
+
+`question_count: int`: number of questions asked by the user.
+
+`open_question_count: int`: number of open questions.
+
+`voting_question_count: int`: number of questions in the voting state.
+
+`resolved_question_count: int`: number of resolved questions.
+
+`blacklisted_count: int`: size of the user's blacklist.
+
+`followers_count: int`: number of followers.
+
+`following_count: int`: number of users followed by the profile owner.
+
+`week_points: int`: number of points earned this week.
+
+```python
+class MyUserProfile(UserProfile)
+```
+Profile of the authenticated user, has a few extra fields.
+
+`watching_question_count: int`: number of questions watched.
+
+`direct_question_count: int`: number of direct questions asked.
+
+`removed_question_count: int`: number of removed questions.
+
+`banned_until: Optional[datetime.datetime]`: when the current ban expires.
+
+```python
+class MinimalUserPreview(BaseUser)
+```
+User representation in some small question previews.
+
+```python
+class FollowerPreview(SmallUserPreview)
+```
+User card from the follower list.
+
+`is_followed_by_me: bool`: is the authenticated user following this one.
+
 ### Answers
