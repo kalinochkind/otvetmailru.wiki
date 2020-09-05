@@ -213,4 +213,56 @@ Base class for all user representations. Compares with other users (`==` and `!=
 
 `url: str`: user profile url on the website.
 
+```python
+class SmallUserPreview(BaseUser)
+```
+Small user card, used in likes list, followers list and such.
+
+`rate: Rate`: user level.
+
+```python
+class CommentUserPreview(SmallUserPreview)
+```
+User representation from a comment.
+
+`points: int`: number of points of the user.
+
+```python
+class PollUserPreview(SmallUserPreview)
+```
+User representation for poll votes.
+
+`email: str`: email of the user.
+
+```python
+class UserPreview(BaseUser)
+```
+User representation from a question card.
+
+`is_vip: bool`: whether this is a vip user.
+
+`kpd: float`: user kpd (percentage of their answers marked as best).
+
+`about: str`: user description from their profile.
+
+`is_expert: bool`: whether the user is an expert in some categories.
+
+```python
+class User(UserPreview)
+```
+User representation from a question page or an answer.
+
+`points: int`: number of points of the user.
+
+`rate: Rate`: user level.
+
+```python
+class UserInRating(User)
+```
+User in user rating.
+
+`rating_type: RatingType`: type of a rating where the user was taken from.
+
+`rating_points: int`: score (points, answers or best answers) in the corresponding rating.
+
 ### Answers
