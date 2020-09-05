@@ -135,7 +135,7 @@ Question page.
 
 `additions: List[QuestionAddition]`: additions to the question.
 
-`comments: Optional[List[Comment]]`: poll comments, if the question is a poll.
+`comments: Optional[List[Comment]]`: poll comments, if the question is a poll, maybe not all of them. Use `get_comments` to get all.
 
 `comment_count: int`: number of comments.
 
@@ -371,3 +371,73 @@ Answer card from a user profile.
 `is_best: bool`: is this answer marked as best.
 
 `question: MinimalQuestionPreview`: question to which this answer was given.
+
+### Other question-related things
+
+```python
+class Comment
+```
+Comment to an answer or to a poll. Compares with other answers (`==` and `!=`) by comment id.
+
+`id: int`: comment id.
+
+`text: str`: comment text.
+
+`author_id: int`: id of the comment author.
+
+`author: Union[User, CommentUserPreview, None]`: author of the comment. Sometimes full information is not given by the API.
+
+`age_seconds: int`: how many seconds ago the comment was added.
+
+`comment_count: int`: number of replies to this comment.
+
+`comments: List[Comment]`: replies to this comment, maybe not all of them. Use `get_comments` with the reference to get all.
+
+`parent_id: int`: parent comment id.
+
+`reference_id: int`: reference id, answer or poll.
+
+`number: int`: sequence number of the comment.
+
+`type: CommentType`: type of the reference.
+
+`url: str`: comment url on the website.
+
+```python
+class QuestionAddition
+```
+Addition to a question. Compares with other question additions by id.
+
+`id: int`: addition id.
+
+`age_seconds: int`: how many seconds ago the addition was made.
+
+`text: str`: addition text.
+
+```python
+class PollOption
+```
+Option in a poll. Compares with other poll options by id.
+
+`id: int`: option id.
+
+`text: str`: option text.
+
+`vote_count: int`: number of votes for this option.
+
+`my_vote: bool`: whether the authenticated user voted for this option.
+
+```python
+class Poll
+```
+Poll in a question. Has no id, so compares with other polls by identity.
+
+`type: PollType`: poll type, single or multiple choice.
+
+`vote_count: int`: number of votes in the poll.
+
+`options: List[PollOption]`: poll options.
+
+`i_voted: bool`: whether the authenticated user has voted in the poll.
+
+### Other user-related things
