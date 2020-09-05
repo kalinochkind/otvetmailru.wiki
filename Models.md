@@ -326,3 +326,48 @@ User card from the follower list.
 `is_followed_by_me: bool`: is the authenticated user following this one.
 
 ### Answers
+
+```python
+class BaseAnswer
+```
+Base class for all answer representations. Compares with other answers (`==` and `!=`) by answer id.
+
+`id: int`: answer id.
+
+`text: str`: answer text.
+
+`age_seconds: int`: how many seconds ago the answer was added.
+
+`url: str`: answer url on the website.
+
+```python
+class Answer(BaseAnswer)
+```
+Answer on a question page.
+
+`author: User`: answer author.
+
+`source: str`: answer source (for old answers).
+
+`can_like: bool`: can the authenticated user like the answer.
+
+`can_thank: bool`: can the authenticated user thank the answer.
+
+`thank_status: ThankStatus`: is the answer thanked or hidden.
+
+`like_count: int`: number of likes.
+
+`comment_count: int`: number of comments.
+
+`vote_count: int`: number of votes for this answer as the best answer.
+
+`comments: List[Comment]`: comments to this answer, maybe not all of them. Use `get_comments` method to see all comments.
+
+```python
+class AnswerPreview(BaseAnswer)
+```
+Answer card from a user profile.
+
+`is_best: bool`: is this answer marked as best.
+
+`question: MinimalQuestionPreview`: question to which this answer was given.
