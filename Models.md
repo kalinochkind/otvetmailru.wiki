@@ -440,4 +440,86 @@ Poll in a question. Has no id, so compares with other polls by identity.
 
 `i_voted: bool`: whether the authenticated user has voted in the poll.
 
+```python
+class Category
+```
+See [Categories](Categories)
+
 ### Other user-related things
+
+```python
+class Avatar
+```
+User avatar. 
+
+`filin: str`: avatar id returned from the API.
+
+`with_size(width: int, height: int) -> str`: get avatar url with the size given.
+
+`__str__()`: get avatar url with the default size.
+
+```python
+class LimitSet
+```
+A set of daily limits for the user.
+
+`questions: int`: number of questions that can be asked.
+
+`direct_questions: int`: number of direct questions to experts that can be asked.
+
+`answers: int`: number of answers.
+
+`best_answer_votes: int`: number of votes for a best answer.
+
+`poll_votes: int`: number of votes in polls.
+
+`likes: int`: number of question and answer likes.
+
+`photos: int`: number of photos in questions and answers.
+
+`videos: int`: number of videos in questions and answers.
+
+`best_question_recommends: int`: number of recommendations to the golden category.
+
+```python
+class Limits
+```
+User limits.
+
+`total: LimitSet`: total daily limits.
+
+`current: LimitSet`: remaining daily limits.
+
+```python
+class Settings
+```
+User settings.
+
+`news: bool`: receive project news.
+
+`sound: bool`: enable notification sound.
+
+`all_mail: bool`: receive all notifications by email.
+
+`all_web: bool`: receive all notifications on the website.
+
+`answer_mail: bool`: receive notifications about new answers by email.
+
+`answer_web: bool`: receive notifications about new answers on the website.
+
+`like_mail: bool`: receive notifications about question and answer likes by email.
+
+`like_web: bool`: receive notifications about question and answer likes on the website.
+
+`comment_mail: bool`: receive notifications about new comments by email.
+
+`comment_web: bool`: receive notifications about new comments on the website.
+
+`vote_mail: bool`: receive notifications about new poll votes by email.
+
+`vote_web: bool`: receive notifications about new poll votes on the website.
+
+```python
+class Rate
+```
+See [Rates](Rates)
