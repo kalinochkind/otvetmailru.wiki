@@ -126,7 +126,7 @@ Yield lists of answers to a question (`Answer`). If a `Question` object containi
 `question`: the question.
 
 ```python
-iterate_votes(option[, *, step=20)
+iterate_votes(option[, *, step=20])
 ```
 Yields lists of users (`PollUserPreview`) who voted for the  given poll option. 
 
