@@ -314,6 +314,21 @@ Create a poll. Returns an id of the newly asked question.
 `watch`: receive notifications about new answers.
 
 ```python
+edit_question(question[, category, title, text, poll_options])
+```
+Edit a question or a poll. All arguments besides the first one are optional and are not changed if not given. Returns an edited `Question` object.
+
+`question`: question to edit. If it is not a `Question` instance, additional request will be made to fetch its current state.
+
+`category`: a new category for the question.
+
+`title`: new question title.
+
+`text`: new question text. 
+
+`poll_options`: new poll options (list of strings). Should have the same length as the existing option list.
+
+```python
 add_question_addition(question, text)
 ```
 Make an addition to a question. Returns an id of the created addition.
