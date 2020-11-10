@@ -141,7 +141,7 @@ Question page.
 
 `answers: List[Answer]`: answers to the question (maybe not all of them, user `iterate_answers` to get all).
 
-`can_edit: bool`: whether the authenticated user can edit the question (editing is not supported at the moment).
+`can_edit: bool`: whether the authenticated user can edit the question.
 
 `can_comment: bool`: whether the authenticated user can comment the question or answers to it.
 
@@ -167,7 +167,7 @@ Question page.
 
 `can_recommend_to_golden: bool`: whether the authenticated user can recommend this question to the golden category.
 
-`edit_token: Optional[str]`: token required to edit the question (editing is not implemented yet).
+`edit_token: Optional[str]`: token required to edit the question.
 
 ```python
 class MinimalQuestionPreview(SimpleQuestion)
