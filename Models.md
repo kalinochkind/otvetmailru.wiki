@@ -167,6 +167,8 @@ Question page.
 
 `can_recommend_to_golden: bool`: whether the authenticated user can recommend this question to the golden category.
 
+`edit_token: Optional[str]`: token required to edit the question (editing is not implemented yet).
+
 ```python
 class MinimalQuestionPreview(SimpleQuestion)
 ```
