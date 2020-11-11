@@ -178,13 +178,21 @@ Returns a list of search autocomplete suggestions for the given prefix as string
 `query`: suggestion prefix.
 
 ```python
-iterate_search(query[, sort_by_date=False, *, step=20])
+iterate_search(query[, sort_by_date=False, *, step=20, state, category, last_days, questions_only=False])
 ```
 Yields lists of question search results (`QuestionSearchResult`).
 
 `query`: search query.
 
 `sort_by_date`: sort by date instead of relevance.
+
+`state`: search only questions with this state.
+
+`category`: search only in this category.
+
+`last_days`: only return questions not older than this number of days.
+
+`questions_only`: search only in question text.
 
 ### User rating
 
@@ -548,7 +556,7 @@ get_user_rating_page([rating_type='points', category, all_time=False, step=20, o
 User rating. Returns a list of `User`.
 
 ```python
-get_search_page(query[, sort_by_date=False, step=20, offset])
+get_search_page(query[, sort_by_date=False, step=20, offset, state, category, last_days, questions_only=False])
 ```
 Question search. Returns a list of `QuestionSearchResult`.
 
