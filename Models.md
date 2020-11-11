@@ -61,6 +61,17 @@ Type of user rating.
 
 `best_answer_count = 'bestanscnt'`: rating by best answer count.
 
+```python
+class BrandAnswerStatus(Enum)
+```
+If the question has a brand answer or is waiting for one.
+
+`none = 0`: no brand answer.
+
+`waiting = 1`: waiting for brand answer.
+
+`answered = 2`: has a brand answer.
+
 ## Dataclasses
 
 ### Questions
@@ -168,6 +179,8 @@ Question page.
 `can_recommend_to_golden: bool`: whether the authenticated user can recommend this question to the golden category.
 
 `edit_token: Optional[str]`: token required to edit the question.
+
+`brand_answer_status: BrandAnswerStatus`: whether the question has a brand answer or is waiting for it.
 
 ```python
 class MinimalQuestionPreview(SimpleQuestion)
