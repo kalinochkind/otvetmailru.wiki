@@ -119,11 +119,15 @@ Fetch the most recent promoted questions of the whole site or of a category. Ret
 ### Answers, votes, comments
 
 ```python
-iterate_answers(question[, *, step=20])
+iterate_answers(question[, *, step=20, infinite=False, delay=10])
 ```
 Yield lists of answers to a question (`Answer`). If a `Question` object containing some prefetched answers is given, then these answers are yielded as the first batch. 
 
 `question`: the question.
+
+`infinite`: yield new answers as they appear.
+
+`delay`: interval between requests for infinite polling in seconds.
 
 ```python
 iterate_votes(option[, *, step=20])
