@@ -26,6 +26,14 @@ authenticate(login, password)
 
 mail.ru authentication. `login` is a mail.ru email. Raises `OtvetAuthError` on authentication failure.
 
+```python
+check_authentication()
+```
+
+Check if the current authentication data is valid and accepted by mail.ru.
+Returns true if everything is ok, false if `authenticate` should be called.
+May renew authentication cookies (`auth_info` property).
+
 ## Fields and properties
 
 `user_id`: authenticated user id, or None if the client is not authenticated.
@@ -33,6 +41,8 @@ mail.ru authentication. `login` is a mail.ru email. Raises `OtvetAuthError` on a
 `is_adult`: is the `is_adult` flag set (None if not authenticated). Setting this flag with `set_is_adult_flag` method gives access to questions in the adult categories.
 
 `categories`: the `otvetmailru.categories.Categories` object providing an interface to browse categories. Initialized lazily on first access. See [Categories](Categories) for details.
+
+`brand_list`: all available brand urlnames. Initialized lazily on first access.
 
 `auth_info`: current authentication info of the client. Can be saved and passed to `__init__` later to reuse the authentication.
 
@@ -56,6 +66,7 @@ A user can be passed to a method as a user object itself (anything that inherits
 * Question can be passed as a `BaseQuestion` object or anything that inherits from it or its id.
 * Answer can be passed as a `BaseAnswer` object or anything that inherits from it or its id.
 * Comment can be passed as a `Comment` object or its id.
+* Brand can be passed as a `BaseBrand` object or anything that inherits from it or its urlname.
 
 ### `step`
 
@@ -108,6 +119,13 @@ Fetch a question. Equivalent to opening the question page. Returns `Question`.
 `question`: question to fetch.
 
 `answer_count`: number of answers to prefetch. Other answers can be iterated using the `iterate_answers` method.
+
+```python
+get_question_by_answer(answer)
+```
+Fetch a question by an answer to this question. Equivalent to opening the answer page. Returns `IncompleteQuestion` with `answers` field having only one answer.
+
+`answer`: answer to the question to fetch.
 
 ```python
 get_promoted_leader_questions([category])
@@ -272,6 +290,20 @@ Yields lists of users (`FollowerPreview`) following the given user.
 iterate_blacklist([*, step])
 ```
 Yields lists of blacklisted users. This method requires authentication.
+
+### Brands
+
+```python
+get_brand(brand)
+```
+Returns a `BrandProfile` object.
+
+`brand`: brand to fetch.
+
+```python
+get_brand_experts(brand)
+```
+Returns list of experts (`BrandUser`) of this brand.
 
 ### Other
 
