@@ -305,6 +305,29 @@ get_brand_experts(brand)
 ```
 Returns list of experts (`BrandUser`) of this brand.
 
+```python
+iterate_brand_questions(brand[, state, *, step=20])
+```
+Yields lists of questions (`UserQuestionPreview`) asked by the brand experts, from new to old.
+
+`brand`: brand of authors of the questions.
+
+`state`: state of the questions, all by default.
+
+```python
+iterate_brand_answers(brand[, only_best=False, *, step=20])
+```
+Yields lists of answers (`AnswerPreview`) given by the brand experts, from new to old.
+
+`brand`: brand of authors of the answers.
+
+`only_best`: show only the answers marked as best.
+
+```python
+iterate_brand_followers(brand[, *, step=20])
+```
+Yields lists of users (`FollowerPreview`) following the given brand.
+
 ### Other
 
 ```python
@@ -558,6 +581,11 @@ get_user_questions_page([user, state, only_hidden=False, step=20, offset=0])
 Questions of a user. Returns a list of `UserQuestionPreview`
 
 ```python
+get_brand_questions_page(brand[, state, step=20, offset=0])
+```
+Questions of brand experts. Returns a list of `UserQuestionPreview`
+
+```python
 get_votes_page(option[, step=20, offset])
 ```
 Votes for an option in a poll. Returns a list of `PollUserPreview`.
@@ -571,6 +599,11 @@ Question answers. Returns a list of `Answer`.
 get_user_answers_page([user, only_best=False, step=20, offset])
 ```
 Answers of a user. Returns a list of `AnswerPreview`.
+
+```python
+get_brand_answers_page(brand[, only_best=False, step=20, offset])
+```
+Answers of brand experts. Returns a list of `AnswerPreview`.
 
 ```python
 get_watching_questions_page([user, step=20, offset])
@@ -596,6 +629,11 @@ Question search. Returns a list of `QuestionSearchResult`.
 get_followers_page([user, reverse=False, step=20, offset])
 ```
 Followers of a user or those whom a user follows. Returns a list of `SmallUserPreview` if `reverse` is true, a list of `FollowerPreview` otherwise.
+
+```python
+get_brand_followers_page(brand[, reverse=False, step=20, offset])
+```
+Followers of a brand. Returns a list of `FollowerPreview`.
 
 ```python
 get_blacklist_page([step=20, offset])
