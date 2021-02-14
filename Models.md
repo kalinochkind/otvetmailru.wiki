@@ -128,15 +128,13 @@ Question card on a user page.
 `is_hidden: bool`: whether the question was hidden. A user can see only their own hidden questions.
 
 ```python
-class Question(SimpleQuestion)
+class IncompleteQuestion(SimpleQuestion)
 ```
-Question page.
+Question on the answer page.
 
 `author: User`: question author.
 
 `best_answer: Optional[Answer]`: best answer, if selected.
-
-`best_answer_vote_count: int`: total number of votes for a best answer (when the question is in voting state).
 
 `can_choose_best_answer: bool`: whether the authenticated user can choose the best answer in the question.
 
@@ -152,19 +150,13 @@ Question page.
 
 `answers: List[Answer]`: answers to the question (maybe not all of them, user `iterate_answers` to get all).
 
-`can_edit: bool`: whether the authenticated user can edit the question.
-
 `can_comment: bool`: whether the authenticated user can comment the question or answers to it.
 
 `can_like: bool`: whether the authenticated user can like the question.
 
 `can_answer: bool`: whether the authenticated user can answer the question, vote in the poll or vote for a best answer.
 
-`can_add: bool`: whether the authenticated user can make an addition to the question.
-
 `cannot_answer_reason: Optional[str]`: the reason why `can_answer` is false, as returned by the API.
-
-`created_at: datetime.datetime`: when the question was created.
 
 `text: str`: question text.
 
@@ -181,6 +173,19 @@ Question page.
 `edit_token: Optional[str]`: token required to edit the question.
 
 `brand_answer_status: BrandAnswerStatus`: whether the question has a brand answer or is waiting for it.
+
+```python
+class Question(IncompleteQuestion)
+```
+Question page.
+
+`best_answer_vote_count: int`: total number of votes for a best answer (when the question is in voting state).
+
+`can_edit: bool`: whether the authenticated user can edit the question.
+
+`can_add: bool`: whether the authenticated user can make an addition to the question.
+
+`created_at: datetime.datetime`: when the question was created.
 
 ```python
 class MinimalQuestionPreview(SimpleQuestion)
@@ -236,11 +241,29 @@ Small user card, used in likes list, followers list and such.
 `rate: Rate`: user level.
 
 ```python
+class BrandSmallUserPreview(SmallUserPreview)
+```
+`SmallUserPreview` for brand experts.
+
+`brand_id: int`: brand id.
+
+`brand_description: str`: description of the brand.
+
+```python
 class CommentUserPreview(SmallUserPreview)
 ```
 User representation from a comment.
 
 `points: int`: number of points of the user.
+
+```python
+class BrandCommentUserPreview(CommentUserPreview)
+```
+`CommentUserPreview` for brand experts.
+
+`brand: Brand`: expert's brand.
+
+`role: str`: role of the expert in the brand.
 
 ```python
 class PollUserPreview(SmallUserPreview)
@@ -270,6 +293,15 @@ User representation from a question page or an answer.
 `points: int`: number of points of the user.
 
 `rate: Rate`: user level.
+
+```python
+class BrandUser(User)
+```
+`User` for brand experts.
+
+`brand: Brand`: expert's brand.
+
+`role: str`: role of the expert in the brand.
 
 ```python
 class UserInRating(User)
@@ -314,6 +346,17 @@ User profile.
 `following_count: int`: number of users followed by the profile owner.
 
 `week_points: int`: number of points earned this week.
+
+```python
+class BrandExpertProfile(UserProfile)
+```
+Profile of brand expert.
+
+`categories: List[Category]`: categories in which this expert is an expert.
+
+`brand: BrandBadge`: brand of the expert.
+
+`role: str`: role of the expert in the brand.
 
 ```python
 class MyUserProfile(UserProfile)
