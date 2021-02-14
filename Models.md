@@ -581,3 +581,57 @@ User settings.
 class Rate
 ```
 See [Rates](Rates)
+
+### Brands
+
+```python
+class BaseBrand
+```
+Base class for brands. Compares with other brands (`==` and `!=`) by brand urlname.
+
+`urlname: str`: name of this brand in the url.
+
+`brand_url: str`: brand website.
+
+`url: str`: brand profile url on otvet.mail.ru.
+
+```python
+class Brand(BaseBrand)
+```
+Short brand representation from user cards.
+
+`description: str`: brand description.
+
+```python
+class BrandBadge(BaseBrand)
+```
+Brand badge from brand expert profile.
+
+`name: str`: brand name.
+
+`logo_url: str`: brand logo.
+
+`background_url: str`: brand profile background.
+
+```python
+class BrandProfile(BrandBadge)
+```
+Brand profile page.
+
+`id: int`: brand id.
+
+`answer_count: int`: total number of answers given by brand experts.
+
+`best_answer_count: int`: total number of best answers given by brand experts.
+
+`followers_count: int`: number of followers of the brand.
+
+`open_question_count`: total number of open questions asked by brand experts.
+
+`voting_question_count`: total number of questions in voting state asked by brand experts.
+
+`resolved_question_count`: total number of resolved questions asked by brand experts.
+
+`description: str`: brand description.
+
+`is_followed_by_me: bool`: whether the authenticated user is following this brand.
