@@ -420,6 +420,15 @@ Recommend a question to the golden questions category.
 
 `question`: question.
 
+```python
+report_question(question, reason)
+```
+Report abuse.
+
+`question`: question.
+
+`reason`: report reason, string (from `models.AbuseReason` or custom).
+
 ### Answers
 
 ```python
@@ -474,6 +483,15 @@ Mark an answer to your question as useless.
 
 `revert`: unhide a previously hidden answer.
 
+```python
+report_answer(answer, reason)
+```
+Report abuse.
+
+`answer`: answer.
+
+`reason`: report reason, string (from `models.AbuseReason` or custom).
+
 ### Votes, comments
 
 ```python
@@ -506,6 +524,15 @@ Vote in a poll.
 `question`: question with a poll.
 
 `options`: list of selected options. Must have length 1 if the poll doesn't allow multiple choice.
+
+```python
+report_comment(comment, reason)
+```
+Report abuse.
+
+`comment`: comment (not id, only `models.Comment` is accepted).
+
+`reason`: report reason, string (from `models.AbuseReason` or custom).
 
 ### Likes
 
