@@ -25,6 +25,8 @@ Application-level error returned from the API.
 
 `response: dict`: original API response.
 
+`localized_message: str`: localized HTML error message.
+
 ```python
 class OtvetArgumentError(OtvetError)
 ```
