@@ -72,6 +72,17 @@ If the question has a brand answer or is waiting for one.
 
 `answered = 2`: has a brand answer.
 
+```python
+class AbuseReason
+```
+Options for `reason` argument in `report_*` methods. Custom reasons are also allowed.
+
+`spam`: report for spam.
+
+`insult`: report for offensive language.
+
+`change_category`: question is in a wrong category.
+
 ## Dataclasses
 
 ### Questions
